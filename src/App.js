@@ -72,3 +72,64 @@ useEffect(() => {       axios.get('https://jsonplaceholder.typicode.com/posts/1'
 
 
 export default App;
+
+import React, { useEffect, useState } from 'react';
+
+function App() {
+    const [status, setStatus] = useState('Инициализация...');
+
+    useEffect(() => {
+        const startBree = async () => {
+            try {
+                // Динамический импорт Bree (только если это возможно в вашей среде)
+                const Bree = (await import('bree')).default; // or const { Bree } = await import('bree');
+                const path = require('path');
+
+                const bree = new Bree({
+                    root: path.join(__dirname, 'jobs'), // Путь к папке с задачами
+                    jobs: [
+                        {
+                            name: 'my-job',
+                            path: 'my-job.js',
+                            interval: '10s',
+                        },
+                    ],
+                });
+
+                await bree.start();
+                setStatus('Bree работает');
+            } catch (error) {
+                console.error('Ошибка запуска Bree:', error);
+                setStatus('Ошибка: ' + error.message);
+            }
+        };
+
+        startBree();
+    }, []);
+
+    return (
+        <div>
+            <h1>React App</h1>
+            <p>Статус: {status}</p>
+        </div>
+    );
+}
+
+export default App;
+import React from 'react';
+import keywords from './keywords'; // Укажите правильный путь к файлу keywords.js
+
+function MyComponent() {
+  return (
+    <div>
+      <h1>Ключевые слова:</h1>
+      <ul>
+        {keywords.map((keyword, index) => (
+          <li key={index}>{keyword}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default MyComponent;
